@@ -2,16 +2,6 @@
 
 One-page summary of any catchment: area, elevation, slope, land cover, soil group, rainfall, evapotranspiration, NDVI and surface water.
 
-## Quick links
-
-| What | Link |
-|---|---|
-| Code Editor script | *(add link here)* |
-| Public app | *(add link here)* |
-| Website (GitHub Pages) | *(add link here)* |
-| GitHub repository | *(add link here)* |
-| Paper or report | *(add link here)* |
-
 ## How to use
 
 **Run it:** open **https://code.earthengine.google.com**, click **New → File**, paste everything from
