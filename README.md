@@ -1,31 +1,30 @@
-# Catchment Snapshot
+# ⛰️🌊 Catchment Snapshot
 
-One-page summary of any catchment: area, elevation, slope, land cover, soil group, rainfall, evapotranspiration, NDVI and surface water.
+Water resources & catchment hydrology diagnostic for single catchments or side-by-side comparisons (`A vs B`): area, elevation & relief, slope, land cover, soil texture & hydrologic soil group (HSG), SCS-CN direct runoff & discharge, CHIRPS rainfall & daily extremes, OLS + Mann-Kendall / Sen's slope trends, ERA5-Land temperature & potential ET, MODIS actual ET & NDVI, water balance, and surface water.
 
 ## How to use
 
 **Run it:** open **https://code.earthengine.google.com**, click **New → File**, paste everything from
 [`gee/catchment-snapshot-app.js`](gee/catchment-snapshot-app.js), and press **Run**. The controls appear on the left of the map.
 
-1. Pick an area: click a river basin, choose a district, draw a polygon, or load your own shapefile asset.
-2. Choose the climate period (default 2015 to 2024).
-3. Press **Make snapshot**. Read the numbers, the monthly climate chart and the land cover and soil tables.
-4. Switch on extra map layers (elevation, slope, soil group, rainfall) in the Layers box.
-5. Press **Export summary table** to save the numbers as a CSV in Google Drive.
+1. Choose **Single catchment** or **Compare two catchments (A vs B)**, then pick an area: click a river basin (with crosshair cursor), choose a district, draw a polygon, or load your own shapefile asset.
+2. Choose the hydrometeorological period (default `2015` to `2024`).
+3. Press **Run Hydrology Module**. Read the morphometry, water balance, SCS-CN runoff, and trend diagnostics, along with the charts and tables.
+4. Switch active map layers and legends together from **Active map layer & legend** in the side panel or via the Layers box.
+5. Press **Export engineering summary to Google Drive (CSV)** or **Export monthly & annual series to Google Drive (CSV)** and run the task from the **Tasks** tab.
 
 ## How it works
 
-- Elevation and slope come from the SRTM 30 m elevation model.
-- Land cover shares come from ESA WorldCover 2021 (10 m).
-- Soil texture at the surface (OpenLandMap, 250 m) is turned into hydrologic soil groups A to D.
-- Monthly rainfall (CHIRPS), evapotranspiration (MODIS MOD16A2GF) and greenness (MODIS NDVI) are averaged for each calendar month over the chosen years.
-- Surface water is land that was water at least half of the time from 1984 to 2021 (JRC Global Surface Water).
+- **Terrain & relief:** Elevation, percentiles, relief, and slope come from `USGS/SRTMGL1_003` (30 m).
+- **Land cover & soils:** Land cover shares come from `ESA/WorldCover/v200` (10 m); surface soil texture (`OpenLandMap`, 250 m) is mapped to hydrologic soil groups `A`–`D` and combined with land cover for an approximate NRCS TR-55 AMC II Curve Number (`CN`) and SCS-CN direct runoff estimate.
+- **Rainfall, ET, temperature & greenness:** Monthly and annual precipitation (`UCSB-CHG/CHIRPS/DAILY`), actual ET (`MODIS/061/MOD16A2GF`), NDVI (`MODIS/061/MOD13Q1`), and 2 m air temperature / potential ET (`ECMWF/ERA5_LAND/MONTHLY_AGGR`) are summarized over the selected years, with annual rainfall anomalies and OLS + Mann-Kendall / Sen's slope trend tests.
+- **Surface water:** Permanent/seasonal water occurrence is evaluated from `JRC/GSW1_4/GlobalSurfaceWater`.
 
 ## Limits to keep in mind
 
-- MODIS evapotranspiration is a model estimate and is missing over water and towns.
-- Monthly evapotranspiration is approximate, because 8-day MODIS periods can cross month boundaries.
-- OpenLandMap soil is a 250 m prediction, so check it against local soil maps (NBSS&LUP) for design work.
+- MODIS evapotranspiration is a model estimate and can be masked over open water or urban pixels.
+- SCS-CN direct runoff uses an AMC II lookup from global land cover and soil texture; calibrate against local stream gauge records and NBSS&LUP soil maps for engineering design.
+- Trend tests require at least 3 years of data and describe statistical tendencies over the chosen window rather than causal attribution.
 
 ## Data used (Earth Engine catalog IDs)
 
@@ -35,6 +34,7 @@ One-page summary of any catchment: area, elevation, slope, land cover, soil grou
 - `UCSB-CHG/CHIRPS/DAILY`
 - `MODIS/061/MOD16A2GF`
 - `MODIS/061/MOD13Q1`
+- `ECMWF/ERA5_LAND/MONTHLY_AGGR`
 - `JRC/GSW1_4/GlobalSurfaceWater`
 - `WWF/HydroSHEDS/v1/Basins`
 - `FAO/GAUL/2015`
@@ -49,9 +49,9 @@ One-page summary of any catchment: area, elevation, slope, land cover, soil grou
 
 Paste each new link in three places (they are all at the top of their files):
 
-1. The **Quick links** table in this README.
-2. The `LINKS` list at the top of `gee/catchment-snapshot-app.js` (shows in the app's side panel).
-3. The `LINKS` list at the bottom of `docs/index.html` (turns the grey button blue on the website).
+1. The `LINKS` list at the top of `gee/catchment-snapshot-app.js` (shows in the app's side panel).
+2. The `LINKS` list at the bottom of `docs/index.html` (turns the grey button blue on the website).
+3. Your repository links/notes in `README.md`.
 
 ## Folder guide
 
@@ -63,8 +63,7 @@ Paste each new link in three places (they are all at the top of their files):
 
 ## Picking an area
 
-Every app picks its area the same way: click a river basin (HydroSHEDS), choose a district (FAO GAUL 2015),
-draw a polygon, or load your own shapefile uploaded as an Earth Engine asset (Assets tab → New → Shape files).
+Pick areas by clicking a river basin (HydroSHEDS), choosing a district (FAO GAUL 2015), drawing a polygon, or loading your own shapefile uploaded as an Earth Engine asset (`Assets` tab → `New` → `Shape files`).
 
 ## Data credits
 
